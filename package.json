@@ -41,7 +41,7 @@
 		"@stryker-mutator/vitest-runner": "^10.1.1",
 		"@types/node": "^26.6.5",
 		"cf": "1.1.0",
-		"fast-check": "^4.10.2",
+		"fast-check": "^5.0.0",
 		"typescript": "^7.0.2",
 		"vite": "^8.3.5",
 		"vitest": "^5.0.5"
