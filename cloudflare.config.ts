@@ -32,10 +32,7 @@ export default defineConfig(({ mode }) => ({
 		// Without this flag, a fetch to a host in the Worker's own zone would skip the front door and reach that zone's origin past its WAF and Access rules.
 		compatibilityFlags: ["global_fetch_strictly_public"],
 		entrypoint: "./src/worker/index.ts",
-		// The pages' host is a custom domain of the Worker, which `cf deploy` attaches with its DNS record and certificate; local modes serve on the dev origin.
-		...(LIVE_MODES.has(mode)
-			? { domains: [new URL(PUBLIC_BASE_URL).host] }
-			: {}),
+		...(LIVE_MODES.has(mode) ? { workersDev: false, previewUrls: false } : {}),
 		// Letter bodies and addresses never enter logs, so only redacted invocation metadata is kept.
 		observability: {
 			enabled: true,
